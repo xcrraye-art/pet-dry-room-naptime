@@ -4,22 +4,22 @@
   const models = [
     { id: 'xd60-pro', name: 'XD60 Pro', capacity: 79, size: [49.3, 45.2, 44.8], photo: 'xd60-lineup-real' },
     { id: 'xd80', name: 'XD80', capacity: 85, size: [45.2, 51.8, 49.3], photo: 'xd80-lineup' },
-    { id: 'xd150', name: 'XD150', capacity: 150, size: [69, 55.6, 60.5], photo: 'editorial-home' }
+    { id: 'xd150', name: 'XD150', capacity: 150, size: [69, 55.6, 60.5], photo: 'xd150-lineup' }
   ];
 
   const copy = {
     zh: {
-      titles: { models: '产品系列', fit: '尺寸对比', faq: '常见问题', xd80: 'XD80' },
-      close: '关闭', view: '查看', product: '查看商品页', compare: '比较尺寸', all: '全部型号',
+      lineup: '哪款更适合你家？', fitTitle: '家里放得下吗？', top: '回到顶部',
+      routine: ['洗澡之后', '先用毛巾擦一擦。', '用柔软的毛巾轻轻按去多余的水分，再按说明书开始吹毛。坐在旁边陪它一会儿，让它抬头就能看见你。'],
+      titles: { models: '产品系列', fit: '尺寸对比', faq: '常见问题' },
+      close: '关闭', product: '查看商品页', compare: '比较尺寸', all: '全部型号',
       descriptions: [
-        '机身重 9.3 kg。吹完毛，抽出底板就能清理落在上面的浮毛。',
-        '门里藏着小彩球。风一吹，猫咪就能隔着玻璃看它们跳起来。',
-        '三款里空间最大，底下有四个万向脚轮，挪个位置也方便。'
+        '抽出底板，轻松清理掉落的浮毛。',
+        '彩球随风跳，猫咪隔着玻璃追着看。',
+        '舱内更宽敞，四个脚轮方便挪动。'
       ],
       fitIntro: '先量量家里准备放机器的地方。机身前面要留够开门的空间，四周也要留空通风。',
       dimensions: '机身外寸（厘米）', columns: ['型号', '宽', '深', '高'],
-      fitTip: '给它留多少空间？',
-      fitText: '量一量它的体长和身高。选好容量后，再核对舱内可用尺寸和适用体型。',
       questions: [
         ['怎么选合适的大小？', '先量它的体长和身高，再核对舱内可用尺寸和适用体型。容量可以帮助你初选，机身外寸用来判断家里能不能放下。'],
         ['洗完澡能直接进去吗？', '先用毛巾吸掉多余的水分，再按对应型号的说明书操作。吹毛时请留在旁边，随时看看它的状态。'],
@@ -35,17 +35,17 @@
       care: '洗完澡，先用毛巾吸去多余的水分。吹毛时请陪在它身边，留意它的反应。'
     },
     ja: {
-      titles: { models: '製品一覧', fit: 'サイズ比較', faq: 'よくある質問', xd80: 'XD80' },
-      close: '閉じる', view: '詳しく見る', product: '製品ページを見る', compare: 'サイズを比較する', all: '製品一覧',
+      lineup: 'うちの子に合う一台は？', fitTitle: 'わが家に置けるサイズは？', top: 'トップへ戻る',
+      routine: ['おふろのあとに', 'まずはタオルで。', 'やわらかいタオルで水気をやさしく吸い取ってから、説明書に沿ってドライルームへ。乾かしている間は、顔の見えるところで見守ってあげてください。'],
+      titles: { models: '製品一覧', fit: 'サイズ比較', faq: 'よくある質問' },
+      close: '閉じる', product: '製品ページを見る', compare: 'サイズを比較する', all: '製品一覧',
       descriptions: [
         '本体は9.3 kg。使い終わったら底板を外して、抜け毛を取り除けます。',
-        '風に乗って、扉の中でカラーボールが弾みます。猫はガラス越しにその動きを楽しめます。',
+        '風に乗って弾むボールを、ガラス越しに目で追えます。',
         '3機種の中でいちばん広い庫内。4つのキャスターで置き場所も調整できます。'
       ],
       fitIntro: 'まずは置きたい場所を測ってみましょう。手前には扉を開くスペースを、周りには通気のためのゆとりを。',
       dimensions: '本体外寸（cm）', columns: ['機種', '幅', '奥行', '高さ'],
-      fitTip: 'うちの子に合う広さは？',
-      fitText: '体長と体高を測り、容量を目安に選びましょう。ご購入前に、実際に使える庫内の寸法と対応する体格もご確認ください。',
       questions: [
         ['サイズはどう選べばいいですか？', '体長と体高を測って、実際に使える庫内の寸法と対応する体格をご確認ください。設置場所には、本体の外寸を目安にしてください。'],
         ['おふろのあと、すぐに使えますか？', 'まずはタオルで余分な水分を拭き取ります。機種の取扱説明書に沿って使い、乾かしている間はそばで様子を見守ってください。'],
@@ -61,8 +61,10 @@
       care: 'おふろのあとは、まずタオルで水気を取ります。乾かしている間は、そばで様子を見守ってください。'
     },
     en: {
-      titles: { models: 'Our models', fit: 'Compare sizes', faq: 'Common questions', xd80: 'XD80' },
-      close: 'Close', view: 'View', product: 'View product page', compare: 'Compare sizes', all: 'All models',
+      lineup: 'Which one fits your home?', fitTitle: 'Will it fit in my home?', top: 'Back to top',
+      routine: ['After the bath', 'Start with a towel.', 'Gently blot away excess water before using the drying room. Follow the instructions for your model and stay where your pet can see you.'],
+      titles: { models: 'Our models', fit: 'Compare sizes', faq: 'Common questions' },
+      close: 'Close', product: 'View product page', compare: 'Compare sizes', all: 'All models',
       descriptions: [
         'Our lightest model at 9.3 kg. Lift out the floor panel to clear away loose fur after a bath.',
         'Little colored balls bounce between the glass panes, giving your cat something to watch as their coat dries.',
@@ -70,8 +72,6 @@
       ],
       fitIntro: 'Measure the spot you have in mind. Leave room to open the door fully and space around the unit for air to circulate.',
       dimensions: 'Outside dimensions (cm)', columns: ['Model', 'Width', 'Depth', 'Height'],
-      fitTip: 'Will your cat fit?',
-      fitText: 'Measure your cat’s length and height. Once you have a capacity in mind, check the usable space inside and the recommended pet size.',
       questions: [
         ['Which size should I choose?', 'Measure your pet’s length and height, then check the usable space inside and the recommended pet size. Use the outside dimensions to check the fit in your home.'],
         ['Can my cat go in straight after a bath?', 'Start by toweling off the excess water. Follow the manual for your model and stay close so you can see how your cat is doing throughout the session.'],
@@ -90,43 +90,70 @@
 
   const productLink = (lang, id) =>
     `https://pet-dry-room-gallery.hraye.chatgpt.site/${lang === 'ja' ? '' : lang + '/'}${id}.html`;
-  const switcher = (view, label) =>
-    `<button type="button" class="pdr-link" data-panel="${view}">${label}</button>`;
-  const modelLink = (lang, model, label) =>
-    `<a class="pdr-link" href="${productLink(lang, model.id)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
 
-  function render(view, lang, t) {
-    if (view === 'models') {
-      return models.map((model, index) => {
-        const linkText = lang === 'ja' ? model.name + 'を' + t.view : t.view + ' ' + model.name;
-        return `<article class="pdr-model">
-          <img src="assets/${model.photo}.webp" alt="" width="164" height="164">
-          <div><h3>${model.name}<span>${model.capacity} L</span></h3>
-            <p>${t.descriptions[index]}</p>
-            ${model.id === 'xd80' ? switcher('xd80', linkText) : modelLink(lang, model, linkText)}
+  // Both the room and the catalog use the language chosen in the masthead.
+  window.renderCollection = lang => {
+    const t = copy[lang];
+    document.querySelector('.store-top span').textContent = t.top;
+    document.getElementById('models').innerHTML = `
+      <div class="shop-wrap">
+        <div class="shop-heading">
+          <div>
+            <p class="shop-label">${t.titles.models}</p>
+            <h2 id="models-heading">${t.lineup}</h2>
           </div>
-        </article>`;
-      }).join('') + `<div class="pdr-actions">${switcher('fit', t.compare)}</div>`;
-    }
-    if (view === 'fit') {
-      return `<p>${t.fitIntro}</p>
+          <a class="compare-link" href="#fit">${t.compare}${arrow}</a>
+        </div>
+        <div class="lineup">
+          ${models.map((m, i) => `<article>
+            <a class="model-link" href="${productLink(lang, m.id)}" aria-label="${m.name} · ${t.product}">
+              <div class="model-photo"><img src="assets/${m.photo}.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="model-title">
+                <h3>${m.name}</h3><span>${m.capacity} L</span><i>${arrow}</i>
+              </div>
+            </a>
+            <p>${t.descriptions[i]}</p>
+          </article>`).join('')}
+        </div>
+      </div>`;
+    document.getElementById('use').innerHTML = `
+      <img src="assets/editorial-bath.webp" alt="" width="1120" height="747" loading="lazy">
+      <div>
+        <p class="shop-label">${t.routine[0]}</p>
+        <h2 id="use-heading">${t.routine[1]}</h2>
+        <p>${t.routine[2]}</p>
+      </div>`;
+    document.getElementById('fit').innerHTML = `
+      <div class="shop-wrap shop-split">
+        <div>
+          <p class="shop-label">${t.titles.fit}</p>
+          <h2 id="fit-heading">${t.fitTitle}</h2>
+          <p>${t.fitIntro}</p>
+        </div>
         <table><caption>${t.dimensions}</caption>
           <thead><tr>${t.columns.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
-          <tbody>${models.map(model => `<tr><th scope="row">${model.name}<span>${model.capacity} L</span></th>
-            ${model.size.map(value => `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody>
+          <tbody>${models.map(m => `<tr><th scope="row"><a href="${productLink(lang, m.id)}">${m.name}</a><span>${m.capacity} L</span></th>
+            ${m.size.map(value => `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
-        <section><h3>${t.fitTip}</h3><p>${t.fitText}</p></section>
-        <div class="pdr-actions">${switcher('models', t.all)}</div>`;
-    }
-    if (view === 'faq') {
-      return t.questions.map(([question, answer], i) =>
-        `<details${i === 0 ? ' open' : ''}><summary>${question}</summary><p>${answer}</p></details>`
-      ).join('') + `<div class="pdr-actions">${switcher('fit', t.compare)}</div>`;
-    }
+      </div>`;
+    document.getElementById('faq').innerHTML = `
+      <div class="shop-wrap shop-split">
+        <h2 id="faq-heading">${t.titles.faq}</h2>
+        <div class="shop-questions">${t.questions.map(([question, answer]) =>
+          `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}
+        </div>
+      </div>`;
+  };
+
+  function renderProduct(lang, t) {
     return `<img class="pdr-window" src="assets/xd80-door-feature.webp" width="1080" height="1080" alt="${t.photo}">
       ${t.sections.map(([title, body]) => `<section><h3>${title}</h3><p>${body}</p></section>`).join('')}
       <p class="pdr-care">${t.care}</p>
-      <div class="pdr-actions">${modelLink(lang, models[1], t.product)}${switcher('models', t.all)}</div>`;
+      <div class="pdr-actions">
+        <a class="pdr-link" href="${productLink(lang, 'xd80')}" target="_blank" rel="noopener noreferrer">${t.product}</a>
+        <a class="pdr-link" href="#models">${t.all}</a>
+      </div>`;
   }
 
   let panel;
@@ -138,7 +165,7 @@
     el.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (button?.hasAttribute('data-close')) return el.close();
-      if (button?.dataset.panel) return window.showDetails(button.dataset.panel, el.lang);
+      if (event.target.closest('a[href="#models"]')) return el.close();
       if (event.target !== el) return;
       const box = el.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right ||
@@ -150,17 +177,17 @@
   window.showDetails = (view, lang) => {
     if (!Object.hasOwn(copy, lang)) lang = 'zh';
     const t = copy[lang];
-    if (!Object.hasOwn(t.titles, view)) view = 'models';
+    if (view !== 'xd80') return;
     panel ??= createPanel();
     panel.lang = lang;
     panel.innerHTML = `
       <div class="pdr-heading">
-        <h2 id="pdr-panel-title">${t.titles[view]}${view === 'xd80' ? '<span>85 L</span>' : ''}</h2>
+        <h2 id="pdr-panel-title">XD80<span>85 L</span></h2>
         <button class="pdr-close" type="button" data-close autofocus aria-label="${t.close}">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg>
         </button>
       </div>
-      <div class="pdr-content">${render(view, lang, t)}</div>`;
+      <div class="pdr-content">${renderProduct(lang, t)}</div>`;
     if (!panel.open) panel.showModal();
     else panel.querySelector('.pdr-close').focus({ preventScroll: true });
     panel.scrollTop = 0;

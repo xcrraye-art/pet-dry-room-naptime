@@ -25,10 +25,10 @@ button:focus-visible,a:focus-visible,.locale:focus-within{outline:3px solid #a44
 .brand{display:inline-flex;gap:.6rem;align-items:center;white-space:nowrap;font:700 clamp(1.4rem,1.85vw,2rem)/1 Brand,Arial,sans-serif;letter-spacing:-.064em}
 .brand img{width:1.78em;height:auto}
 .mast nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(26px,3.2vw,62px);white-space:nowrap}
-.mast nav button,.locale,.floor{font-size:clamp(.875rem,1vw,1rem);letter-spacing:.065em;font-weight:500}
-.mast nav button{padding:8px 0;position:relative}
-.mast nav button:after{content:'';position:absolute;bottom:3px;left:0;width:100%;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .22s}
-.mast nav button:hover:after{transform:scaleX(1)}
+.mast nav a,.locale,.floor{font-size:clamp(.875rem,1vw,1rem);letter-spacing:.065em;font-weight:500}
+.mast nav a{padding:8px 0;position:relative}
+.mast nav a:after{content:'';position:absolute;bottom:3px;left:0;width:100%;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .22s}
+.mast nav a:hover:after{transform:scaleX(1)}
 .tools,.locale,.bag,.hamburger{display:flex;align-items:center;justify-content:center}
 .tools{gap:1.5rem}
 .tools svg,.back svg,#sound svg{width:1.42em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
@@ -113,7 +113,7 @@ h1 .second{position:relative;white-space:nowrap}
 :lang(en) .lead{font-size:clamp(1rem,1.27vw,1.45rem);letter-spacing:0;line-height:1.66}
 :lang(en) .second svg{right:-.56em;top:-.14em}
 :lang(en) .mast nav,:lang(ja) .mast nav{gap:2.5vw}
-:lang(en) .mast nav button,:lang(ja) .mast nav button,:lang(en) .floor{letter-spacing:0}
+:lang(en) .mast nav a,:lang(ja) .mast nav a,:lang(en) .floor{letter-spacing:0}
 :lang(ja) .invitation,:lang(ja) .in-room{font-size:clamp(1.125rem,1.6cqw,2.4rem)}
 :lang(ja) h1{font-size:min(5.35vw,9svh)}
 :lang(ja) .lead{font-size:clamp(.95rem,1.15vw,1.4rem)}
@@ -148,8 +148,8 @@ h1 .second{position:relative;white-space:nowrap}
  .bag svg,.hamburger svg{width:22px}
  .mast nav{display:none;left:auto;right:0;top:115%;transform:none;flex-direction:column;gap:0!important;background:#fffaf1;border-radius:18px;padding:.7rem 1.3rem;box-shadow:0 8px 30px #5e3a1c26}
  .mast nav.shown{display:flex}
- .mast nav button{text-align:left;padding:.86rem .45rem;font-size:1rem}
- .mast nav button+button{border-top:1px solid #70401f1c}
+ .mast nav a{text-align:left;padding:.86rem .45rem;font-size:1rem}
+ .mast nav a+a{border-top:1px solid #70401f1c}
  #room::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#fff7e5bb,#fff0da69 52%,#ffe8cb00 79%),url(assets/room.webp) 28% 0 / 270% auto no-repeat;mask-image:linear-gradient(#000 23%,transparent min(98vw,52%));opacity:.74}
  .photo::before{content:"";position:absolute;inset:99.6% 0 -13%;background:url(assets/room.webp) center bottom / 100% auto no-repeat;transform:scaleY(-1);z-index:-1}
  .photo{width:157%;bottom:clamp(6px,4svh,6.8vw);right:-5%}

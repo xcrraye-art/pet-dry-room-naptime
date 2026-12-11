@@ -85,18 +85,6 @@ dialog.pdr-info::backdrop { background: #24170e65; backdrop-filter: blur(4px); a
 .pdr-info .pdr-content { padding: 1.65rem var(--gutter) calc(2.5rem + env(safe-area-inset-bottom)) }
 .pdr-info p { max-width: none; color: var(--muted); text-wrap: pretty; overflow-wrap: break-word }
 .pdr-info h3 + p { margin-top: .45rem }
-.pdr-info .pdr-model {
-  display: grid;
-  grid-template-columns: 32% minmax(0, 1fr);
-  gap: clamp(1rem, 3vw, 1.5rem);
-  align-items: center;
-  padding-block: 1.4rem;
-  border-bottom: 1px solid var(--line);
-}
-.pdr-info .pdr-model:first-child { padding-top: 0 }
-.pdr-info .pdr-model img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .65rem }
-.pdr-info .pdr-model:last-of-type img { object-position: 94% bottom }
-.pdr-info .pdr-model h3 { font-size: 1.45rem }
 .pdr-info .pdr-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; margin-top: 1.4rem }
 .pdr-info .pdr-link {
   display: inline-flex;
@@ -113,28 +101,11 @@ dialog.pdr-info::backdrop { background: #24170e65; backdrop-filter: blur(4px); a
 .pdr-info .pdr-actions .pdr-link:first-child { padding: .55rem 1.35rem; border-radius: 2rem; color: var(--paper); background: var(--terra); text-decoration: none }
 .pdr-info .pdr-actions .pdr-link:first-child:hover { background: var(--ink) }
 
-.pdr-info table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
-.pdr-info caption { margin: 1.5rem 0 .7rem; text-align: left; color: var(--terra); font-weight: 600 }
-.pdr-info :is(th,td) { padding: .9rem 0; border-block: 1px solid var(--line); text-align: right }
-.pdr-info th:first-child { text-align: left }
-.pdr-info thead th { color: var(--muted); font-size: .9rem; font-weight: 500 }
-.pdr-info th span { display: block; margin: .12rem 0 0; font-size: .875rem }
 .pdr-info section { margin-top: 1.6rem }
-.pdr-info details { border-bottom: 1px solid var(--line) }
-.pdr-info summary { position: relative; list-style: none; padding: 1.2rem 2rem 1.2rem 0; font-size: 1.075rem; line-height: 1.55; font-weight: 600 }
-.pdr-info summary::-webkit-details-marker { display: none }
-.pdr-info summary::before, .pdr-info summary::after { content: ""; position: absolute; right: .2rem; top: 50%; width: 1rem; height: 1.5px; background: var(--terra) }
-.pdr-info summary::after { transform: rotate(90deg) }
-.pdr-info details[open] summary::after { display: none }
-.pdr-info details p { padding: 0 1rem 1.3rem 0 }
 .pdr-info .pdr-window { display: block; width: 100%; height: auto; max-height: 40vh; object-fit: contain; border-radius: .5rem }
 .pdr-info .pdr-care { margin-top: 1.4rem; border-left: 2px solid var(--terra); padding-left: 1rem; color: var(--ink) }
 
 @media (max-width: 480px) {
-  .pdr-info .pdr-model { grid-template-columns: 29% minmax(0, 1fr); align-items: start; padding-block: 1rem; gap: .9rem }
-  .pdr-info .pdr-model img { margin-top: .2rem }
-  .pdr-info .pdr-model h3 { font-size: 1.175rem }
-  .pdr-info .pdr-model h3 span { margin-left: .55rem; font-size: .875rem }
   .pdr-info .pdr-content { padding-top: 1rem }
   .pdr-info .pdr-heading { padding-block: calc(.9rem + env(safe-area-inset-top)) .9rem }
   .pdr-info .pdr-window { max-height: none }

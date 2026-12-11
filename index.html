@@ -12,13 +12,16 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="dryer-door.css">
 <link rel="stylesheet" href="details.css">
+<link rel="stylesheet" href="collection.css">
 <script defer src="cats.js"></script>
 <script defer src="details.js"></script>
 <script defer src="balls.js"></script>
 <script defer src="room.js"></script>
+<script defer src="scroll.js"></script>
 </head>
 <body>
-<main id="room" data-mode="home">
+<main>
+<section id="room" data-mode="home" tabindex="-1" aria-label="Pet Dry Room">
   <div class="photo" id="scene">
     <img class="interior" src="assets/room.webp" width="1672" height="941" alt="" fetchpriority="high" draggable="false">
     <div class="door-cast" aria-hidden="true"></div>
@@ -93,9 +96,9 @@
   <header class="mast">
     <a href="./" class="brand" aria-label="Pet Dry Room"><img src="mark.svg" alt="" width="48" height="40"><span>Pet Dry Room</span></a>
     <nav id="links">
-      <button data-view="models" data-copy="models">产品系列</button>
-      <button data-view="fit" data-copy="fit">尺寸对比</button>
-      <button data-view="faq" data-copy="faq">常见问题</button>
+      <a href="#models" data-copy="models">产品系列</a>
+      <a href="#fit" data-copy="fit">尺寸对比</a>
+      <a href="#faq" data-copy="faq">常见问题</a>
     </nav>
     <div class="tools">
       <label class="locale">
@@ -127,12 +130,28 @@
       </div>
       <span data-copy="choose">换只猫试试</span>
     </div>
+    <a id="next-section" href="#models" aria-label="产品系列">
+      <svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 4 19 11L43 4"/><path d="m5 16 19 11 19-11"/>
+      </svg>
+    </a>
     <button id="sound" type="button" aria-pressed="false">
       <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 10v4M8 5v14M13 3v18M18 7v10M23 10v4"/></svg>
       <span id="sound-copy">声音关</span>
     </button>
   </div>
   <span class="sr" id="instructions"></span><span class="sr" role="status" aria-live="polite" id="status"></span>
+</section>
+<div id="collection">
+  <section id="models" tabindex="-1" aria-labelledby="models-heading"></section>
+  <section id="use" aria-labelledby="use-heading"></section>
+  <section id="fit" tabindex="-1" aria-labelledby="fit-heading"></section>
+  <section id="faq" tabindex="-1" aria-labelledby="faq-heading"></section>
+</div>
 </main>
+<footer class="store-footer">
+  <a class="brand" href="#room"><img src="mark.svg" alt="" width="48" height="40"><span>Pet Dry Room</span></a>
+  <a href="#room" class="store-top"><span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
 </body>
 </html>

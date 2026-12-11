@@ -13,6 +13,7 @@ const words={
 };
 let lang = new URLSearchParams(location.search).get('lang') || 'zh';
 if (!Object.hasOwn(words,lang)) lang='zh';
+let roomVisible=true;
 let selected=0,mode='home',drag=null,journey=null,layout,mouse=null,gx=0,gy=0,roll=0,frame=0,then=0,since=0,wake=0,pose=null,lastKey='',lastClip='',voice=false;
 const sleeping=new Image();
 sleeping.src='assets/sleep.webp';
@@ -65,6 +66,8 @@ function changeLanguage(code) {
  $('#cart').setAttribute('aria-label',t.cart);
  $('#cart').href='https://pet-dry-room-gallery.hraye.chatgpt.site/'+(lang==='ja'?'':lang+'/')+'cart.html';
  $('.hamburger').setAttribute('aria-label',t.menu);
+ $('#next-section').setAttribute('aria-label',t.models);
+ window.renderCollection(lang);
  sync();
 }
 $('#lang').onchange=e=>{
@@ -79,7 +82,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleNav(fals
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
  toggleNav(false);window.showDetails(b.dataset.view,lang);
 });
-$('.brand').onclick=e=>{e.preventDefault();selectCat(0);toggleNav(false)};
+$('.mast .brand').onclick=e=>{e.preventDefault();selectCat(0);toggleNav(false)};
 // These strips join the two rigid faces around both rounded perimeters.
 // Coordinates are in the same 539 x 560 front elevation as the SVG skins.
 function buildDoorEdges(){
@@ -170,7 +173,7 @@ function changePose(state,next=null){
  fade.onfinish=()=>layer.remove();
  fadeDuration=duration;
 }
-function queue(){if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
+function queue(){if(!frame&&roomVisible&&!document.hidden)frame=requestAnimationFrame(draw)}
 function measure(){
  const r=room.getBoundingClientRect(),s=$('#place').getBoundingClientRect(),a=door.getBoundingClientRect();
  layout={width:r.width,height:r.height,floor:s.top-r.top,x:s.left-r.left,w:s.width,dx:a.left-r.left,dy:a.top-r.top,dw:a.width,dh:a.height};
@@ -373,7 +376,7 @@ let ac,master,purring;
 function mixAudio(){
  if(!ac)return;
  const t=ac.currentTime;
- master.gain.setTargetAtTime(voice && !document.hidden ? .12 : 0,t,.13);
+ master.gain.setTargetAtTime(voice && roomVisible && !document.hidden ? .12 : 0,t,.13);
  purring.gain.setTargetAtTime(occupied()?(mode==='sleep' ? .47 : .16):0,t,.35);
 }
 function soundscape(){
@@ -397,5 +400,11 @@ $('#sound').onclick=()=>{
 };
 reduce.addEventListener('change',()=>{balls.reset();queue()});
 changeLanguage(lang);measure();
+new IntersectionObserver(([entry])=>{
+ roomVisible=entry.intersectionRatio>0;
+ if(roomVisible)queue();
+ else {mouse=null;toggleNav(false)}
+ mixAudio();
+},{threshold:[0,.001]}).observe(room);
 new ResizeObserver(measure).observe(room);new ResizeObserver(measure).observe(scene);
 })();
