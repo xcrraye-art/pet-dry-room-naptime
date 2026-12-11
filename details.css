@@ -1,0 +1,145 @@
+html:has(dialog.pdr-info[open]) { overflow: hidden }
+
+dialog.pdr-info {
+  --paper: #fffaf1;
+  --ink: #39271e;
+  --muted: #635043;
+  --terra: #ab4e2b;
+  --line: #dfd2c3;
+  --gutter: clamp(1.25rem, 5vw, 2.75rem);
+  --serif: Georgia, "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", SimSun, serif;
+  position: fixed;
+  inset: 0 0 0 auto;
+  box-sizing: border-box;
+  width: min(37rem, 100%);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: -18px 0 72px #36201322;
+  text-align: left;
+  font: 400 1rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  color-scheme: light;
+}
+dialog.pdr-info[open] { animation: pdr-enter .36s cubic-bezier(.2,.75,.2,1) both }
+dialog.pdr-info::backdrop { background: #24170e65; backdrop-filter: blur(4px); animation: pdr-shade .24s ease-out both }
+@keyframes pdr-enter { from { opacity: 0; transform: translateX(12%) } to { opacity: 1; transform: none } }
+@keyframes pdr-shade { from { opacity: 0 } to { opacity: 1 } }
+
+.pdr-info :is(h2, h3, p, section, article, table, details, summary, button, a, img) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  text-align: inherit;
+}
+.pdr-info :is(button, a, summary) {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pdr-info :focus-visible { outline: 2px solid var(--terra); outline-offset: 3px }
+.pdr-info .pdr-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: calc(1.2rem + env(safe-area-inset-top)) var(--gutter) 1.2rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.pdr-info h2, .pdr-info h3 { font-family: var(--serif); font-weight: 600; line-height: 1.4; text-wrap: balance }
+.pdr-info h2 { font-size: clamp(1.7rem, 5.4vw, 2.15rem); letter-spacing: -.025em }
+.pdr-info h3 { font-size: 1.3rem }
+.pdr-info :is(h2,h3,th) span { display: inline-block; color: var(--terra); margin-left: .85rem; font: 500 .95rem/1.4 system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap }
+.pdr-info .pdr-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color .18s, color .18s;
+}
+.pdr-info .pdr-close:hover { color: var(--paper); background: var(--ink) }
+.pdr-info .pdr-content { padding: 1.65rem var(--gutter) calc(2.5rem + env(safe-area-inset-bottom)) }
+.pdr-info p { max-width: none; color: var(--muted); text-wrap: pretty; overflow-wrap: break-word }
+.pdr-info h3 + p { margin-top: .45rem }
+.pdr-info .pdr-model {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 1.5rem);
+  align-items: center;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.pdr-info .pdr-model:first-child { padding-top: 0 }
+.pdr-info .pdr-model img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .65rem }
+.pdr-info .pdr-model:last-of-type img { object-position: 94% bottom }
+.pdr-info .pdr-model h3 { font-size: 1.45rem }
+.pdr-info .pdr-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; margin-top: 1.4rem }
+.pdr-info .pdr-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--terra);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
+}
+.pdr-info .pdr-link:hover { color: var(--ink) }
+.pdr-info .pdr-actions .pdr-link:first-child { padding: .55rem 1.35rem; border-radius: 2rem; color: var(--paper); background: var(--terra); text-decoration: none }
+.pdr-info .pdr-actions .pdr-link:first-child:hover { background: var(--ink) }
+
+.pdr-info table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.pdr-info caption { margin: 1.5rem 0 .7rem; text-align: left; color: var(--terra); font-weight: 600 }
+.pdr-info :is(th,td) { padding: .9rem 0; border-block: 1px solid var(--line); text-align: right }
+.pdr-info th:first-child { text-align: left }
+.pdr-info thead th { color: var(--muted); font-size: .9rem; font-weight: 500 }
+.pdr-info th span { display: block; margin: .12rem 0 0; font-size: .875rem }
+.pdr-info section { margin-top: 1.6rem }
+.pdr-info details { border-bottom: 1px solid var(--line) }
+.pdr-info summary { position: relative; list-style: none; padding: 1.2rem 2rem 1.2rem 0; font-size: 1.075rem; line-height: 1.55; font-weight: 600 }
+.pdr-info summary::-webkit-details-marker { display: none }
+.pdr-info summary::before, .pdr-info summary::after { content: ""; position: absolute; right: .2rem; top: 50%; width: 1rem; height: 1.5px; background: var(--terra) }
+.pdr-info summary::after { transform: rotate(90deg) }
+.pdr-info details[open] summary::after { display: none }
+.pdr-info details p { padding: 0 1rem 1.3rem 0 }
+.pdr-info .pdr-window { display: block; width: 100%; height: auto; max-height: 40vh; object-fit: contain; border-radius: .5rem }
+.pdr-info .pdr-care { margin-top: 1.4rem; border-left: 2px solid var(--terra); padding-left: 1rem; color: var(--ink) }
+
+@media (max-width: 480px) {
+  .pdr-info .pdr-model { grid-template-columns: 29% minmax(0, 1fr); align-items: start; padding-block: 1rem; gap: .9rem }
+  .pdr-info .pdr-model img { margin-top: .2rem }
+  .pdr-info .pdr-model h3 { font-size: 1.175rem }
+  .pdr-info .pdr-model h3 span { margin-left: .55rem; font-size: .875rem }
+  .pdr-info .pdr-content { padding-top: 1rem }
+  .pdr-info .pdr-heading { padding-block: calc(.9rem + env(safe-area-inset-top)) .9rem }
+  .pdr-info .pdr-window { max-height: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.pdr-info[open], dialog.pdr-info::backdrop { animation: none }
+  .pdr-info .pdr-close { transition: none }
+}

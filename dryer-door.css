@@ -1,0 +1,85 @@
+/* XD80 front elevation in the 1672 x 941 room photograph.
+   The fixed aperture remains the target while the complete front swings. */
+.dryer-body,.door-rig,.door-cast{
+  --unit: calc(100cqw / 1672);
+  --depth: calc(32 * var(--unit));
+  position:absolute;
+  left:58.7320574%;top:21.1477152%;
+  width:32.2368421%;height:59.5111583%;
+  pointer-events:none
+}
+.dryer-body{
+  border-radius:16.1% 16.1% 15.5% 15.5% / 16.25% 16.25% 15.8% 15.8%;
+  background:linear-gradient(109deg,#ede1d6 0,#fcf4ed 9%,#f3e9e1 44%,#e3d5c8 88%,#d1baa6 100%);
+  box-shadow:inset .16cqw .21cqw .33cqw #fff9f1,inset -.15cqw -.23cqw .48cqw #bca394,0 .23cqw .31cqw #6e493022;
+  opacity:0;transition:opacity .30s ease .21s
+}
+:is([data-mode=drag],[data-mode=travel]) .dryer-body{opacity:1;transition:opacity .08s ease}
+.dryer-body .interior-well{
+  position:absolute;inset:5.55% 5.55% 9.5%;overflow:hidden;
+  border-radius:12.8% / 13.2%;
+  box-shadow:0 -.04cqw .08cqw #44301f99,0 .12cqw .09cqw #fffaf4;
+  background:#e6ddd3
+}
+.interior-well::before{
+  content:'';position:absolute;inset:0;
+  background:url(assets/room.webp) 83.39% 51.00%/392.49% 245.05% no-repeat;
+}
+.interior-well::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset .48cqw .72cqw 1.55cqw #65432c47,inset -.12cqw -.14cqw .36cqw #966c4e30;
+  background:linear-gradient(180deg,#59341b1c,transparent 13%,transparent 93%,#fff6eb45)
+}
+.dryer-body .catch{position:absolute;right:2.05%;top:47%;width:2.12%;height:1.26%;border-radius:.15cqw;background:#716558;box-shadow:inset .06cqw .18cqw .11cqw #271c18,0 .07cqw .06cqw #fffbf3}
+.bracket{position:absolute;left:-.1%;top:23.4%;height:6.2%;width:4.35%;border-radius:9%;
+  background:linear-gradient(102deg,#a79c90 3%,#d5cdc5 33%,#b3aba3 63%,#d4cdc7 93%);
+  border:.045cqw solid #83776c;box-shadow:.06cqw .07cqw .15cqw #44281766}
+.bracket.lower{top:65%}
+.bracket:before{content:'';position:absolute;left:-8%;height:108%;top:-4%;width:34%;border-radius:15%;
+  background:linear-gradient(90deg,#867c73,#f4ede2 38%,#aba296 77%,#65584e)}
+.bracket:after{content:'';position:absolute;right:16%;top:13%;width:27%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#332921 15%,#7e7164 52%,#fff7ea 78%);box-shadow:0 1.05cqw .05cqw #776b62}
+.door-rig{
+  perspective:calc(3990 * var(--unit));perspective-origin:0 18%;z-index:5;
+}
+.door-leaf{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform-origin:0 50% calc(-1 * var(--depth));
+  transform:rotateY(0deg);transition:transform .55s cubic-bezier(.36,.03,.29,1)
+}
+:is([data-mode=drag],[data-mode=travel]) .door-leaf{
+  transform:rotateY(-109deg);transition:transform .48s cubic-bezier(.23,.62,.28,1)
+}
+.leaf-skin,.door-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.leaf-skin{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf-inside{transform:translateZ(calc(-1 * var(--depth))) rotateY(180deg)}
+.door-edges{transform-style:preserve-3d}
+/* At rest use the exact cabinet pixels underneath, with no extra outline. */
+.door-leaf :is(.door-edges,.leaf-skin){visibility:hidden;transition:visibility 0s linear .55s}
+:is([data-mode=drag],[data-mode=travel]) .door-leaf :is(.door-edges,.leaf-skin){visibility:visible;transition-delay:0s}
+.door-edges i{display:block;position:absolute;transform-origin:0 0;width:0;height:var(--depth)}
+.door-rig .glass{position:absolute;left:7.05009%;top:11.60714%;width:85.71429%;height:75.89286%;
+  border-radius:11.5% / 12.5%;overflow:hidden;
+  transform:translateZ(-.34cqw);
+  background:linear-gradient(119deg,#fff9ec0a 29%,#fffdf736 30%,#fffdf70c 53%,transparent 53.4%);
+  box-shadow:inset 0 0 0 .1cqw #fff9,inset .36cqw .2cqw .6cqw #47331e22
+}
+:is([data-mode=drag],[data-mode=travel]) .door-rig .glass{
+  background:linear-gradient(126deg,#f2e9de32 10%,#fffefa73 11%,#fff9f041 42%,#ebdfd12b 43%,#fffdf536 74%,#ffffff1f);
+  box-shadow:inset 0 0 1.5cqw #6b554370
+}
+.door-leaf #dial{left:40.07%;top:4.77%;width:18.61%;height:3.04%;transform:translateZ(.03cqw);backface-visibility:hidden}
+.door-cast{opacity:0;transform-origin:0 90%;transition:opacity .28s,transform .33s cubic-bezier(.5,0,.6,1);transform:scaleX(.16)}
+.door-cast::after{content:'';position:absolute;width:52%;left:-47%;bottom:-11.5%;height:9%;
+  transform:rotate(-14deg);background:radial-gradient(ellipse,#452109b0 3%,#5a31184a 51%,transparent 73%);filter:blur(.25cqw)}
+:is([data-mode=drag],[data-mode=travel]) .door-cast{opacity:1;transform:scaleX(1);transition-delay:.12s}
+/* The highlight follows the mouth exposed behind the door. */
+[data-mode=drag] .window .hearth{inset:-8.1% -1.8% -4.65%;border-radius:13%}
+#room.target .window .hearth{outline-offset:-.2cqw}
+.door-cast::before{content:'';position:absolute;left:-41%;bottom:-11%;width:25%;height:5.6%;border-radius:50%;
+  filter:blur(.31cqw);transform:rotate(-12deg);background:radial-gradient(ellipse,#58301990 4%,transparent 72%)}
+/* Clickable panel and mouth keep separate, untransformed bounds for dragging. */
+#door:before{content:'';position:absolute;inset:-15.25% -8.45% -16.43% -8.23%;border-radius:16%}
+@media(prefers-reduced-motion:reduce){
+ .door-leaf,.dryer-body,.door-cast{transition:none!important}
+}

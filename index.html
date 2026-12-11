@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e9d4">
+<meta name="description" content="把猫咪轻轻抱进 XD80，看看它在暖风中打盹的模样。">
+<title>Pet Dry Room · XD80 宠物烘干机</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="assets/room.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/dark-rest-5.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dryer-door.css">
+<link rel="stylesheet" href="details.css">
+<script defer src="cats.js"></script>
+<script defer src="details.js"></script>
+<script defer src="balls.js"></script>
+<script defer src="room.js"></script>
+</head>
+<body>
+<main id="room" data-mode="home">
+  <div class="photo" id="scene">
+    <img class="interior" src="assets/room.webp" width="1672" height="941" alt="" fetchpriority="high" draggable="false">
+    <div class="door-cast" aria-hidden="true"></div>
+    <div class="dryer-body" aria-hidden="true">
+      <div class="interior-well"></div>
+      <span class="bracket"></span><span class="bracket lower"></span><span class="catch"></span>
+    </div>
+    <div class="window" id="window">
+      <div class="hearth"></div>
+      <div class="breeze" aria-hidden="true">
+        <svg viewBox="0 0 460 420" fill="none" stroke-linecap="round">
+          <path d="M62 386C3 301 107 248 59 169S76 56 142 55"/><path d="M84 362C51 323 138 237 90 173S107 55 195 86"/>
+          <path d="M390 381C444 312 339 253 388 172S360 52 305 66"/><path d="M365 392C413 290 311 258 356 194S338 73 268 88"/>
+        </svg>
+      </div>
+      <span class="sleep-mark" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+    </div>
+    <div class="door-rig" aria-hidden="true">
+      <div class="door-leaf">
+        <div class="door-edges"></div>
+        <svg class="leaf-skin leaf-outside" viewBox="0 0 539 560" preserveAspectRatio="none">
+          <defs>
+            <clipPath id="face-frame"><path clip-rule="evenodd" d="M88 0H451A88 88 0 0 1 539 88V472A88 88 0 0 1 451 560H88A88 88 0 0 1 0 472V88A88 88 0 0 1 88 0Z M99 80H440A46 46 0 0 1 486 126V429A46 46 0 0 1 440 475H99A46 46 0 0 1 53 429V126A46 46 0 0 1 99 80Z"/></clipPath>
+          </defs>
+          <image href="assets/room.webp" x="-982" y="-199" width="1672" height="941" clip-path="url(#face-frame)"/>
+        </svg>
+        <div class="glass"><div id="beads" aria-hidden="true"></div></div>
+        <div id="dial" aria-hidden="true"><svg viewBox="0 0 48 16"><path d="M10 8c0-6-7-7-6-3 .6 2.6 4.4 1.4 6 3 0 6 7 7 6 3-.5-2.6-4.4-1.4-6-3Zm0 0c6 0 7-7 3-6-2.6.5-1.4 4.4-3 6-6 0-7 7-3 6 2.6-.5 1.4-4.4 3-6Z"/><path d="M20 6h18m-18 4h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <svg class="leaf-skin leaf-inside" viewBox="0 0 539 560" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="doorWhite" x1=".05" y1=".03" x2=".88" y2="1">
+              <stop stop-color="#e6dbd0"/><stop offset=".32" stop-color="#f1e7dd"/><stop offset=".73" stop-color="#dfd4c8"/><stop offset="1" stop-color="#cfbbaa"/>
+            </linearGradient>
+            <linearGradient id="doorGasket" x1="0" y1="0" x2=".9" y2=".6">
+              <stop stop-color="#a99685"/><stop offset=".46" stop-color="#c7b6a7"/><stop offset="1" stop-color="#f6eee3"/>
+            </linearGradient>
+            <radialGradient id="doorRecess" cx=".45" cy=".22" r=".87">
+              <stop stop-color="#69584b"/><stop offset=".64" stop-color="#c2b1a1"/><stop offset=".92" stop-color="#fff6e9"/>
+            </radialGradient>
+            <ellipse id="cap" rx="5.4" ry="5.8" fill="url(#doorRecess)"/>
+            <g id="screwSet"><use href="#cap" x="146" y="37"/><use href="#cap" x="387" y="37"/><use href="#cap" x="31" y="109"/><use href="#cap" x="31" y="439"/><use href="#cap" x="150" y="515"/><use href="#cap" x="384" y="515"/><use href="#cap" x="506" y="100"/><use href="#cap" x="506" y="448"/></g>
+          </defs>
+          <path d="M88 0H451A88 88 0 0 1 539 88V472A88 88 0 0 1 451 560H88A88 88 0 0 1 0 472V88A88 88 0 0 1 88 0Z M99 80H440A46 46 0 0 1 486 126V429A46 46 0 0 1 440 475H99A46 46 0 0 1 53 429V126A46 46 0 0 1 99 80Z" fill="url(#doorWhite)" fill-rule="evenodd" stroke="#aa998b" stroke-width="1.5"/>
+          <rect x="7" y="7" width="525" height="546" rx="82" stroke="#fff9f0" stroke-width="3" fill="none"/>
+          <rect x="11" y="10" width="517" height="540" rx="79" stroke="#b5a396" stroke-width="1.4" fill="none"/>
+          <rect x="45" y="72" width="449" height="411" rx="53" stroke="url(#doorGasket)" stroke-width="14" fill="none"/>
+          <rect x="53" y="80" width="433" height="395" rx="46" stroke="#907965" stroke-width="1.6" fill="none"/>
+          <use href="#screwSet"/>
+          <path d="M23 259h19v26H23z" fill="#a99687" stroke="#fff8f0" stroke-width="2"/>
+          <path d="M25 263h13v15H25z" fill="#d9cbbc"/>
+          <g fill="#b2a498" stroke="#867669"><rect x="510" y="132" width="28" height="32" rx="3"/><rect x="510" y="363" width="28" height="32" rx="3"/></g>
+        </svg>
+      </div>
+    </div>
+    <button id="door" tabindex="-1" aria-label="抱猫进舱"></button>
+    <div class="invitation" id="invitation">
+      <button type="button" id="invite">拖我进去吧</button>
+      <svg class="swash" viewBox="0 0 103 68" fill="none" aria-hidden="true">
+        <path d="M7 15C20 5 53 2 55 21C56 37 30 42 32 28C34 13 72 16 94 52M76 48C86 50 90 52 95 54C97 47 97 42 97 36"/>
+      </svg>
+    </div>
+    <div class="in-room" id="ended">
+      <div class="purr" data-copy="dream">呼噜呼噜～</div>
+      <button class="back" type="button" id="again">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.4 7M4 4v6h6"/></svg>
+        <span data-copy="again">抱出来</span>
+      </button>
+    </div>
+    <div class="place" id="place" aria-hidden="true"></div>
+  </div>
+  <div class="veil"></div>
+  <header class="mast">
+    <a href="./" class="brand" aria-label="Pet Dry Room"><img src="mark.svg" alt="" width="48" height="40"><span>Pet Dry Room</span></a>
+    <nav id="links">
+      <button data-view="models" data-copy="models">产品系列</button>
+      <button data-view="fit" data-copy="fit">尺寸对比</button>
+      <button data-view="faq" data-copy="faq">常见问题</button>
+    </nav>
+    <div class="tools">
+      <label class="locale">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 12h18"/></svg>
+        <span id="lang-label">中文</span>
+        <svg class="carat" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        <select id="lang" aria-label="语言"><option value="zh">简体中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+      </label>
+      <a class="bag" id="cart" aria-label="购物车" href="https://pet-dry-room-gallery.hraye.chatgpt.site/zh/cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 8h15.8l.95 11a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2L4.1 8Z"/><path d="M8.2 10V6.7a3.8 3.8 0 0 1 7.6 0V10"/></svg>
+      </a>
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+    </div>
+  </header>
+  <section class="story">
+    <div class="eyebrow"><span>XD80</span><i></i><span data-copy="category">宠物烘干机</span></div>
+    <h1><span data-copy="first">吹着暖风，</span><br><span class="second"><span data-copy="second">打个小盹。</span><svg aria-hidden="true" viewBox="0 0 100 72" fill="none"><path d="M8 44C15 34 25 18 29 7M27 51C44 38 57 35 73 29M35 64C53 58 73 61 91 63"/></svg></span></h1>
+    <p class="lead"><span data-copy="lead">暖风从脚底轻轻吹起。</span><br><span data-copy="lead2">隔着一扇窗，它抬头就能看见你。</span></p>
+    <button class="discover" data-view="xd80" data-copy="details">了解 XD80</button>
+  </section>
+  <div class="shadow" id="shadow"></div>
+  <div class="actor" id="actor"><canvas width="600" height="848" id="cat" aria-hidden="true"></canvas><button type="button" id="cat-hit" aria-describedby="instructions"></button></div>
+  <div class="floor">
+    <div class="picker" role="group" aria-label="选择猫咪">
+      <div class="choices">
+        <button type="button" data-cat="0" aria-pressed="true"><img src="assets/dark-thumb.webp" alt="" draggable="false"></button>
+        <button type="button" data-cat="1" aria-pressed="false"><img src="assets/light-thumb.webp" alt="" draggable="false"></button>
+        <button type="button" data-cat="2" aria-pressed="false"><img src="assets/tuxedo-thumb.webp" alt="" draggable="false"></button>
+      </div>
+      <span data-copy="choose">换只猫试试</span>
+    </div>
+    <button id="sound" type="button" aria-pressed="false">
+      <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 10v4M8 5v14M13 3v18M18 7v10M23 10v4"/></svg>
+      <span id="sound-copy">声音关</span>
+    </button>
+  </div>
+  <span class="sr" id="instructions"></span><span class="sr" role="status" aria-live="polite" id="status"></span>
+</main>
+</body>
+</html>
